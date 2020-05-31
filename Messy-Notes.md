@@ -49,3 +49,24 @@ host VMnet8 {
 
 `net stop vmnetdhcp`
 `net start vmnetdhcp`
+
+
+0. set up the VMware DHCP for the IP addresses
+1. install lubuntu with "admin"- "admin" credentials, host "load_balancer"
+2. sudo wget 192.168.0.10:8080/libsciter-gtk.so -O /lib/libsciter-gtk.so
+3. add in ~/.bashrc the command "alias update_load_balancer = 'wget 192.168.0.10:8080/sciter_load_balancer -O ~/Desktop/load_balancer'"
+4. run command: update_load_balancer
+
+1. install Ubuntu server with "server_admin"- "server_admin" credentials, host "firstserver"
+2. in .bashrc:
+
+	# command alias for updating the server executable
+	alias update_server = 'wget 192.168.0.10:8080/server -O ~/server'
+3. run command: update_server
+
+use of clone option from vmware
+1. sudo vim /etc/hostname -> restart
+
+
+
+python3 -m http.server -d build 8080

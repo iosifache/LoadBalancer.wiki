@@ -1,9 +1,9 @@
 ## Components
 
 The virtual infrastructure consists in the **four virtual machines**, hosted in ***VMware Workstation***:
-- one **load balancer**, offering artificially generated requests to servers to be processed
-- two **servers**, processing the requests from load balancer and returning the result to him
-- one **development environment**, building the project and offering updates when requests
+- one **load balancer**
+- two **servers**
+- one **development environment**
 
 A **top-down view of the network configuration** is listed in the table above:
 

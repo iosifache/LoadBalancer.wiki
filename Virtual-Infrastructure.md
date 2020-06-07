@@ -1,11 +1,11 @@
 ## Components
 
-The virtual infrastructure consists in the **four virtual machines**, hosted in **VMware Workstation**:
-- one **load balancer**, offering artificially generated requests to servers in order to be processed
+The virtual infrastructure consists in the **four virtual machines**, hosted in ***VMware Workstation***:
+- one **load balancer**, offering artificially generated requests to servers to be processed
 - two **servers**, processing the requests from load balancer and returning the result to him
 - one **development environment**, building the project and offering updates when requests
 
-A top-down view of the network configuration configuration is listed in the table above:
+A **top-down view of the network configuration** is listed in the table above:
 
 | VM's Name     | IP             | Used Ports |
 |---------------|----------------|------------|
@@ -18,7 +18,7 @@ A top-down view of the network configuration configuration is listed in the tabl
 
 ### VMs Creation
 
-- download the images for *lubuntu* and *Ubuntu Server* from this [link](https://lubuntu.net/downloads), respectively this [one](https://ubuntu.com/download/server)
+- download the `.iso` images for *lubuntu* and *Ubuntu Server* from this [link](https://lubuntu.net/downloads), respectively this [one](https://ubuntu.com/download/server)
 - create one virtual machine with *lubuntu*, further used as load balancer host:
   - name: `Load Balancer`
   - credentials: `admin:admin`
@@ -27,14 +27,14 @@ A top-down view of the network configuration configuration is listed in the tabl
   - name: `First Server`
   - credentials: `server_admin:server_admin`
   - network connection: NAT
-- clone the last created VM from VMware, by right-clicking it, then Manage - Clone option path
+- clone the last created VM from *VMware Workstation*, by right-clicking it, then *Manage - Clone* option path
 - rename the cloned VM as `Second Server`
 
 **Note**: The development virtual machine will not be considered in this section as it depends on each one preference. It only matters to have the required software installed for building the project and creating a web server for delivering files.
 
 ### DHCP Configuration
 
-- find out the four MAC addresses by right clicking each virtual machine in VMware, then Settings - Network Adapter - Advanced option path
+- find out the four MAC addresses by right clicking each virtual machine in *VMware Workstation*, then *Settings - Network Adapter - Advanced* option path
 - in a privileged command line, stop the VMware's DHCP services: `net stop vmnetdhcp`
 - with a text editor, open `C:\ProgramData\VMware\vmnetdhcp.conf` and add the following configuration in order to assign the static IP addresses:
 
@@ -81,7 +81,7 @@ host VMnet8 {
 ### Development VM Configuration
 
 - build the project following the steps provided in corresponding sections of this documentation
-- create a web server for delivering files, for example, by using Python: `python3 -m http.server -d build/ 8080` 
+- create a web server for delivering files, for example, by using *Python*: `python3 -m http.server -d build/ 8080` 
 
 ### Server VMs Configuration
 
@@ -102,7 +102,7 @@ alias update_server = 'wget 192.168.0.10:8080/server -O ~/server'
 ### Load Balancer VM Configuration
 
 - download the required libraries: `sudo wget 192.168.0.10:8080/libsciter-gtk.so -O /lib/libsciter-gtk.so`
-- add to `.bashrc`, at the end of the filem the following lines:
+- add to `.bashrc`, at the end of the file the following lines:
 
 ```
 # command alias for updating the load balancer executable

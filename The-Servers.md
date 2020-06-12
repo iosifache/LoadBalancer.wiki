@@ -16,7 +16,7 @@ The implematation of server can be find in `headers/common/CServer.h` and `heade
 
 The tasks of processing packets are assigned to *pseudo-threads*. The time of processing is projected to be related to the load of the server. In the formula for estimating the time, it can be found a random for monitoring the composition of the project in a different situation. In the implementation, a packet is processed if the time assigned at delivery reaches the `0` value.  
 
-It is important that the server must be turned on before load balancer because they contain a socket connection like *listening connections*. This means server sockets do not locate clients, instead, they form passive "*half connections*" that listen for client requests.Server sockets associate a queue with their listening connections, the queue records client connection requests as they come in.
+It is important that the server must be turned on before load balancer because they contain a socket connection, like *listening connections*. This means server sockets do not locate clients, instead, they form passive "*half connections*" that listen for client requests. Server sockets associate a queue with their listening connections, the queue records client connection requests as they come in.
 
 A server can get from load balancer **two types of packets**: 
 - packet representing a **task**, sent from the load balancer to servers

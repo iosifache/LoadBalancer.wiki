@@ -1,6 +1,7 @@
+
 ## Components
 
-The virtual infrastructure consists in the **four virtual machines**, hosted in ***VMware Workstation***:
+The virtual infrastructure consists of the **four virtual machines, hosted in *VMware Workstation***:
 - one **load balancer**
 - two **servers**
 - one **development environment**
@@ -22,19 +23,19 @@ A **top-down view of the network configuration** is listed in the table above:
 - create one virtual machine with *lubuntu*, further used as load balancer host:
   - name: `Load Balancer`
   - credentials: `admin:admin`
-  - network connection: NAT
+  - network connection: *NAT*
 - create one virtual machine with *Ubuntu Server*, further used as first server host:
   - name: `First Server`
   - credentials: `server_admin:server_admin`
-  - network connection: NAT
+  - network connection: *NAT*
 - clone the last created VM from *VMware Workstation*, by right-clicking it, then *Manage - Clone* option path
 - rename the cloned VM as `Second Server`
 
-**Note**: The development virtual machine will not be considered in this section as it depends on each one preference. It only matters to have the required software installed for building the project and creating a web server for delivering files.
+**Note**: The development virtual machine will not be considered in this section as it depends on each one preference. It only matters to have the required software installed for building the project and creating a web server, for delivering files.
 
 ### DHCP Configuration
 
-- find out the four MAC addresses by right clicking each virtual machine in *VMware Workstation*, then *Settings - Network Adapter - Advanced* option path
+- find out the four *MAC* addresses by right clicking each virtual machine in *VMware Workstation*, then *Settings - Network Adapter - Advanced* option path
 - in a privileged command line, stop the VMware's DHCP services: `net stop vmnetdhcp`
 - with a text editor, open `C:\ProgramData\VMware\vmnetdhcp.conf` and add the following configuration in order to assign the static IP addresses:
 
@@ -57,13 +58,13 @@ host VMnet8 {
     fixed-address 192.168.0.1;
 }
 
-# Server I VM
+# First Server VM
 host VMnet8 {
     hardware ethernet BB:BB:BB:BB:BB:BB;
     fixed-address 192.168.0.2;
 }
 
-# Server II VM
+# Second Server VM
 host VMnet8 {
     hardware ethernet CC:CC:CC:CC:CC:CC;
     fixed-address 192.168.0.3;

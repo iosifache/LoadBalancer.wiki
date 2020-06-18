@@ -11,8 +11,8 @@ A **top-down view of the network configuration** is listed in the table above:
 | VM's Name     | IP             | Used Ports |
 |---------------|----------------|------------|
 | Load Balancer | `192.168.0.1`  | `10000`    | 
-| First Server  | `192.1680.0.2` | `10001`    |
-| Second Server | `192.1680.0.3` | `10001`    |        
+| First Server  | `192.168.0.2` | `10001`    |
+| Second Server | `192.168.0.3` | `10001`    |        
 | Development   | `192.168.0.10` | `8080`     |
 
 ## Setup

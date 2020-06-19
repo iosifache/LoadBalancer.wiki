@@ -33,5 +33,5 @@ So, the process in details consists of **two principal routines**:
 Also, in `Makefile`, it is a target to build the servers.
 
 ```
-make build_server`
+make build_server
 ```
